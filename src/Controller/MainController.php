@@ -8,9 +8,12 @@ use Symfony\Component\Routing\Attribute\Route;
 class  MainController extends AbstractController
 {
     #[Route('/', name: 'main')]
-    public function homepage()
+    public function homepage(): Response
     {
-       return $this->render('main/homepage.html.twig');
+        $testvalue = 'test';
+        return $this->render('main/homepage.html.twig', [
+            'testvalue' => $testvalue,
+        ]);
 
     }
 }
